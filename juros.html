@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fuja dos juros | Grana da Gente JP</title>
+  <meta name="description" content="Calculadora à vista ou parcelado e simulação do cartão de crédito pagando só o mínimo.">
+  <meta name="theme-color" content="#0a5c55">
+  <meta property="og:title" content="Fuja dos juros | Grana da Gente JP">
+  <meta property="og:description" content="Calculadora à vista ou parcelado e simulação do cartão de crédito pagando só o mínimo.">
+  <meta property="og:locale" content="pt_BR">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23f6c443' stroke='%230a5c55' stroke-width='4'/%3E%3Ctext x='32' y='43' font-size='30' text-anchor='middle' font-family='Arial' font-weight='bold' fill='%230a5c55'%3ER$%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script src="js/site.js"></script>
+  <script src="js/ferramentas.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-linha">
+    <a class="logo" href="index.html"><span aria-hidden="true">R$</span> Grana da Gente JP</a>
+    <div class="ferramentas-acesso" role="group" aria-label="Ajustes de leitura">
+      <button type="button" id="texto-menos" aria-label="Diminuir a letra">A−</button>
+      <button type="button" id="texto-mais" aria-label="Aumentar a letra">A+</button>
+      <button type="button" id="botao-contraste" aria-pressed="false">Contraste</button>
+      <button type="button" id="botao-ouvir" aria-pressed="false">🔊 Ouvir</button>
+      <button type="button" class="botao-menu" id="botao-menu" aria-expanded="false" aria-controls="menu">☰ Menu</button>
+    </div>
+  </div>
+  <p class="so-leitor" id="aviso-acesso" role="status" aria-live="polite"></p>
+</header>
+<nav class="principal" id="menu" aria-label="Menu principal">
+  <ul>
+      <li><a href="index.html">Início</a></li>
+      <li><a href="casa.html">Organize a casa</a></li>
+      <li><a href="negocio.html">Meu negócio</a></li>
+      <li><a href="juros.html" aria-current="page">Fuja dos juros</a></li>
+      <li><a href="divida.html">Saia da dívida</a></li>
+      <li><a href="guardar.html">Guarde dinheiro</a></li>
+      <li><a href="boatos.html">Boato ou verdade?</a></li>
+      <li><a href="conteudos.html">Vídeos e podcasts</a></li>
+      <li><a href="educadores.html">Para educadores</a></li>
+  </ul>
+</nav>
+<main id="conteudo" tabindex="-1">
+
+<h1>Fuja dos juros</h1>
+<p>Juros são o preço de ter pressa: você paga a mais para ter as coisas agora. Às vezes vale a pena. Muitas vezes, não. Faça a conta antes.</p>
+<p class="dica nao-imprimir">Prefere escutar? Aperte <strong>🔊 Ouvir</strong> no topo da página. Para letra maior, aperte <strong>A+</strong>.</p>
+
+<h2 id="parcelado">À vista ou em 10 vezes?</h2>
+<p>Dona Socorro viu um fogão no encarte da loja: "R$ 899 à vista ou 10 × R$ 119,90". Parece pouco por mês, mas no total ela pagaria R$ 1.199. São R$ 300 a mais, o preço de muito fubá.</p>
+<form class="calc" id="calc-parcelado" novalidate>
+  <h3>Calculadora: à vista ou parcelado</h3>
+  <div class="campo"><label for="c-avista">Preço à vista</label><span class="dinheiro"><input type="text" inputmode="decimal" id="c-avista" name="avista" data-rotulo="Preço à vista" value="899" autocomplete="off"></span></div>
+  <div class="campo"><label for="c-parcelas">Número de parcelas</label><input type="text" inputmode="decimal" id="c-parcelas" name="parcelas" value="10" autocomplete="off"></div>
+  <div class="campo"><label for="c-parcela">Valor de cada parcela</label><span class="dinheiro"><input type="text" inputmode="decimal" id="c-parcela" name="parcela" data-rotulo="Valor de cada parcela" value="119,90" autocomplete="off"></span></div>
+  <div class="campo"><label for="c-entrada">A primeira parcela é paga na hora da compra?</label>
+    <select id="c-entrada" name="entrada"><option value="nao">Não, só daqui a 30 dias</option><option value="sim">Sim, paga uma na hora (1 + 9)</option></select></div>
+  <button type="submit" class="botao">Calcular</button> <button type="button" class="botao secundario" data-limpar>Limpar</button>
+<div class="resultado" role="status" aria-live="polite" tabindex="-1"></div>
+</form>
+<div class="dica"><p><strong>Peça desconto à vista.</strong> Muitas lojas dão desconto no Pix ou no dinheiro. Se "parcelado sem juros" e à vista custam o mesmo, o desconto que você não pediu é o juro escondido.</p></div>
+
+<h2 id="cartao">Cartão de crédito é empréstimo</h2>
+<p>Quando a fatura chega, o pagamento mínimo parece salvação. Mas o que fica sem pagar entra no <strong>crédito rotativo</strong>, um dos juros mais caros do Brasil.</p>
+<form class="calc" id="calc-cartao" novalidate>
+  <h3>Simulador: e se eu pagar só o mínimo?</h3>
+  <div class="campo"><label for="c-fatura">Valor total da fatura</label><span class="dinheiro"><input type="text" inputmode="decimal" id="c-fatura" name="fatura" data-rotulo="Valor total da fatura" value="500" autocomplete="off"></span></div>
+  <div class="campo"><label for="c-pago">Quanto vou pagar</label><span class="ajuda" id="aj-pago">O mínimo costuma ser uma parte pequena da fatura</span><span class="dinheiro"><input type="text" inputmode="decimal" id="c-pago" name="pago" data-rotulo="Quanto vou pagar" value="75" autocomplete="off" aria-describedby="aj-pago"></span></div>
+  <div class="campo"><label for="c-taxa">Juros do rotativo ao mês (%)</label><span class="ajuda" id="aj-taxa">Está escrito na sua fatura. Se não souber, use 14, que é perto do que os bancos cobram</span><input type="text" inputmode="decimal" id="c-taxa" name="taxa" value="14" autocomplete="off" aria-describedby="aj-taxa"></div>
+  <button type="submit" class="botao">Calcular</button> <button type="button" class="botao secundario" data-limpar>Limpar</button>
+<div class="resultado" role="status" aria-live="polite" tabindex="-1"></div>
+</form>
+<h3>O que a lei garante</h3>
+<ul>
+  <li>Desde janeiro de 2024, os juros e encargos do rotativo e do parcelamento da fatura <strong>não podem passar de 100% do valor da dívida</strong>. Uma dívida de R$ 100 não pode virar mais que R$ 200.</li>
+  <li>O rotativo só pode ser usado até o vencimento da fatura seguinte. Depois disso, o banco precisa oferecer um parcelamento.</li>
+  <li>O banco é obrigado a mostrar o <strong>CET</strong> (Custo Efetivo Total) antes de você contratar qualquer crédito. Compare o CET, não só a parcela.</li>
+</ul>
+
+<h2>Do mais caro para o mais barato</h2>
+<p>Se precisar pegar dinheiro emprestado, saiba que os juros mudam muito de um tipo para outro. Em geral, do mais caro para o mais barato:</p>
+<ol>
+  <li>Agiota e empréstimo "fácil" pela internet (muitos são golpe)</li>
+  <li>Rotativo do cartão e cheque especial</li>
+  <li>Crediário e cartão de loja</li>
+  <li>Empréstimo pessoal</li>
+  <li>Empréstimo consignado (descontado do salário ou do benefício)</li>
+</ol>
+<p>Você pode comparar as taxas de cada banco no site do <a href="https://www.bcb.gov.br/estatisticas/txjuros" rel="noopener">Banco Central: taxas de juros</a>.</p>
+
+</main>
+<footer>
+  <div class="dentro">
+    <p><strong>Grana da Gente JP</strong>: educação financeira popular para João Pessoa, PB. Projeto de Thainara Guedes de Almeida, do Alto do Céu.</p>
+    <p>Siga: <a href="https://www.tiktok.com/@financacomthai" rel="noopener">TikTok @financacomthai</a> · <a href="https://www.youtube.com/@Finan%C3%A7ascomThainara" rel="noopener">YouTube Finanças com Thainara</a></p>
+    <ul>
+      <li>Este site é gratuito, não pede cadastro e não vende nenhum produto financeiro.</li>
+      <li>O que você digita nas calculadoras fica só no seu celular.</li>
+      <li>Conteúdo livre sob a licença <a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br" rel="license noopener">Creative Commons BY 4.0</a>: pode copiar e usar, citando a fonte.</li>
+      <li><a href="acessibilidade.html">Acessibilidade deste site</a></li>
+    </ul>
+  </div>
+</footer>
+<!-- Tradutor de Libras do governo federal (VLibras) -->
+<div vw class="enabled">
+  <div vw-access-button class="active"></div>
+  <div vw-plugin-wrapper><div class="vw-plugin-top-wrapper"></div></div>
+</div>
+<script src="https://vlibras.gov.br/app/vlibras-plugin.js" defer></script>
+<script>window.addEventListener('load', function () { if (window.VLibras) new window.VLibras.Widget('https://vlibras.gov.br/app'); });</script>
+</body>
+</html>

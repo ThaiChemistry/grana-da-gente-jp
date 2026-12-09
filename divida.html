@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Saia da dívida | Grana da Gente JP</title>
+  <meta name="description" content="Passo a passo para negociar dívidas, lista de dívidas e onde ter atendimento gratuito em João Pessoa: Procon-JP, Procon-PB e Defensoria.">
+  <meta name="theme-color" content="#0a5c55">
+  <meta property="og:title" content="Saia da dívida | Grana da Gente JP">
+  <meta property="og:description" content="Passo a passo para negociar dívidas, lista de dívidas e onde ter atendimento gratuito em João Pessoa: Procon-JP, Procon-PB e Defensoria.">
+  <meta property="og:locale" content="pt_BR">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23f6c443' stroke='%230a5c55' stroke-width='4'/%3E%3Ctext x='32' y='43' font-size='30' text-anchor='middle' font-family='Arial' font-weight='bold' fill='%230a5c55'%3ER$%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script src="js/site.js"></script>
+  <script src="js/ferramentas.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-linha">
+    <a class="logo" href="index.html"><span aria-hidden="true">R$</span> Grana da Gente JP</a>
+    <div class="ferramentas-acesso" role="group" aria-label="Ajustes de leitura">
+      <button type="button" id="texto-menos" aria-label="Diminuir a letra">A−</button>
+      <button type="button" id="texto-mais" aria-label="Aumentar a letra">A+</button>
+      <button type="button" id="botao-contraste" aria-pressed="false">Contraste</button>
+      <button type="button" id="botao-ouvir" aria-pressed="false">🔊 Ouvir</button>
+      <button type="button" class="botao-menu" id="botao-menu" aria-expanded="false" aria-controls="menu">☰ Menu</button>
+    </div>
+  </div>
+  <p class="so-leitor" id="aviso-acesso" role="status" aria-live="polite"></p>
+</header>
+<nav class="principal" id="menu" aria-label="Menu principal">
+  <ul>
+      <li><a href="index.html">Início</a></li>
+      <li><a href="casa.html">Organize a casa</a></li>
+      <li><a href="negocio.html">Meu negócio</a></li>
+      <li><a href="juros.html">Fuja dos juros</a></li>
+      <li><a href="divida.html" aria-current="page">Saia da dívida</a></li>
+      <li><a href="guardar.html">Guarde dinheiro</a></li>
+      <li><a href="boatos.html">Boato ou verdade?</a></li>
+      <li><a href="conteudos.html">Vídeos e podcasts</a></li>
+      <li><a href="educadores.html">Para educadores</a></li>
+  </ul>
+</nav>
+<main id="conteudo" tabindex="-1">
+
+<h1>Nome sujo tem saída</h1>
+<p>Ter dívida não é vergonha: quase 8 em cada 10 famílias brasileiras devem alguma coisa. O importante é organizar e negociar do jeito certo, sem cair em parcela que não cabe.</p>
+<p class="dica nao-imprimir">Prefere escutar? Aperte <strong>🔊 Ouvir</strong> no topo da página. Para letra maior, aperte <strong>A+</strong>.</p>
+
+<h2>Passo a passo para negociar</h2>
+<ol class="passos">
+  <li><strong>Liste todas as dívidas.</strong> Com quem deve, quanto e quantos juros cobra. Use a lista aqui embaixo.</li>
+  <li><strong>Veja o que vem primeiro.</strong> Água, luz, aluguel e comida vêm antes de tudo. Depois, as dívidas de juros mais altos, como cartão e cheque especial.</li>
+  <li><strong>Descubra quanto cabe por mês.</strong> Faça o <a href="casa.html#orcamento">orçamento da casa</a>. A parcela do acordo tem que caber no mês mais fraco.</li>
+  <li><strong>Procure os canais oficiais.</strong> O aplicativo ou a agência do próprio banco, o <a href="https://www.serasa.com.br/limpa-nome-online/" rel="noopener">Serasa Limpa Nome</a>, o site <a href="https://www.consumidor.gov.br" rel="noopener">consumidor.gov.br</a> e os mutirões do Procon. Quando o governo abre programas como o <a href="https://www.gov.br/fazenda/pt-br/acesso-a-informacao/acoes-e-programas/novo-desenrola-brasil" rel="noopener">Desenrola</a>, os descontos podem ser grandes: confira se há um aberto agora.</li>
+  <li><strong>Negocie sem medo.</strong> Peça desconto para pagar à vista ou parcelas menores. Não aceite a primeira proposta se ela não couber.</li>
+  <li><strong>Guarde tudo.</strong> Salve o acordo por escrito e os comprovantes de pagamento.</li>
+</ol>
+
+<div class="calc">
+  <h2 id="lista">Minha lista de dívidas</h2>
+  <form id="form-dividas" novalidate>
+    <div class="campo"><label for="d-nome">Com quem é a dívida</label><input type="text" id="d-nome" name="nome" autocomplete="off" placeholder="Ex.: cartão, loja, Energisa"></div>
+    <div class="campo"><label for="d-valor">Quanto deve</label><span class="dinheiro"><input type="text" inputmode="decimal" id="d-valor" name="valor" autocomplete="off"></span></div>
+    <div class="campo"><label for="d-juros">Juros ao mês (%), se souber</label><input type="text" inputmode="decimal" id="d-juros" name="juros" autocomplete="off"></div>
+    <div class="campo"><label><input type="checkbox" name="essencial"> É conta da casa (água, luz, aluguel, gás)</label></div>
+    <button type="submit" class="botao">Adicionar à lista</button>
+  </form>
+  <p class="so-leitor" id="aviso-dividas" role="status" aria-live="polite"></p>
+  <div id="lista-dividas"></div>
+  <p class="ajuda">A lista fica guardada só neste celular.</p>
+</div>
+
+<h2>Seus direitos</h2>
+<ul>
+  <li><strong>Seu nome sai do cadastro de devedores depois de 5 anos</strong>, mesmo sem pagar. Mas a dívida pode continuar existindo e sendo cobrada.</li>
+  <li><strong>Cobrança não pode humilhar.</strong> Ninguém pode expor você, ameaçar ou ligar a toda hora (Código de Defesa do Consumidor, artigo 42).</li>
+  <li><strong>Lei do Superendividamento.</strong> Se as dívidas ficaram maiores do que você consegue pagar sem faltar o básico, você pode pedir ao Procon ou à Defensoria um plano para pagar todas juntas, preservando um mínimo para viver.</li>
+  <li><strong>Ninguém cobra para limpar nome.</strong> Quem pede dinheiro adiantado para "limpar seu nome" está aplicando golpe.</li>
+</ul>
+
+<h2 id="ajuda">Atendimento gratuito em João Pessoa</h2>
+<div class="grade">
+  <div class="cartao"><h3>Procon-JP (da Prefeitura)</h3>
+    <p>Av. Pedro I, 382, Tambiá<br>Segunda a sexta, das 8h às 17h<br>Ligação grátis: <a href="tel:08000832015">0800 083 2015</a><br>WhatsApp: <a href="https://wa.me/5583986650179" rel="noopener">(83) 98665-0179</a><br>Também pelo app "João Pessoa na Palma da Mão"</p></div>
+  <div class="cartao"><h3>Procon-PB (do Estado)</h3>
+    <p>Av. Almirante Barroso, 693, Centro<br>Segunda a sexta, das 8h às 16h30<br>Ligação grátis: <a href="tel:151">151</a><br>Telefone: <a href="tel:+558332186959">(83) 3218-6959</a></p></div>
+  <div class="cartao"><h3>Defensoria Pública da Paraíba</h3>
+    <p>Orientação jurídica de graça para quem não pode pagar advogado, inclusive em casos de superendividamento.<br><a href="https://www.defensoria.pb.def.br" rel="noopener">defensoria.pb.def.br</a></p></div>
+  <div class="cartao"><h3>CRAS do seu bairro</h3>
+    <p>Orientação sobre Bolsa Família, CadÚnico e tarifa social de água e luz, que deixa a conta mais barata.</p></div>
+</div>
+<p class="ajuda">Endereços e telefones conferidos em dezembro de 2026. Ligue antes de ir, porque podem mudar.</p>
+
+</main>
+<footer>
+  <div class="dentro">
+    <p><strong>Grana da Gente JP</strong>: educação financeira popular para João Pessoa, PB. Projeto de Thainara Guedes de Almeida, do Alto do Céu.</p>
+    <p>Siga: <a href="https://www.tiktok.com/@financacomthai" rel="noopener">TikTok @financacomthai</a> · <a href="https://www.youtube.com/@Finan%C3%A7ascomThainara" rel="noopener">YouTube Finanças com Thainara</a></p>
+    <ul>
+      <li>Este site é gratuito, não pede cadastro e não vende nenhum produto financeiro.</li>
+      <li>O que você digita nas calculadoras fica só no seu celular.</li>
+      <li>Conteúdo livre sob a licença <a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br" rel="license noopener">Creative Commons BY 4.0</a>: pode copiar e usar, citando a fonte.</li>
+      <li><a href="acessibilidade.html">Acessibilidade deste site</a></li>
+    </ul>
+  </div>
+</footer>
+<!-- Tradutor de Libras do governo federal (VLibras) -->
+<div vw class="enabled">
+  <div vw-access-button class="active"></div>
+  <div vw-plugin-wrapper><div class="vw-plugin-top-wrapper"></div></div>
+</div>
+<script src="https://vlibras.gov.br/app/vlibras-plugin.js" defer></script>
+<script>window.addEventListener('load', function () { if (window.VLibras) new window.VLibras.Widget('https://vlibras.gov.br/app'); });</script>
+</body>
+</html>

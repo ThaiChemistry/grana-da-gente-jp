@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guarde dinheiro | Grana da Gente JP</title>
+  <meta name="description" content="Reserva de emergência começando pequeno, com o desafio de 30 dias para guardar o primeiro real.">
+  <meta name="theme-color" content="#0a5c55">
+  <meta property="og:title" content="Guarde dinheiro | Grana da Gente JP">
+  <meta property="og:description" content="Reserva de emergência começando pequeno, com o desafio de 30 dias para guardar o primeiro real.">
+  <meta property="og:locale" content="pt_BR">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23f6c443' stroke='%230a5c55' stroke-width='4'/%3E%3Ctext x='32' y='43' font-size='30' text-anchor='middle' font-family='Arial' font-weight='bold' fill='%230a5c55'%3ER$%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script src="js/site.js"></script>
+  <script src="js/ferramentas.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-linha">
+    <a class="logo" href="index.html"><span aria-hidden="true">R$</span> Grana da Gente JP</a>
+    <div class="ferramentas-acesso" role="group" aria-label="Ajustes de leitura">
+      <button type="button" id="texto-menos" aria-label="Diminuir a letra">A−</button>
+      <button type="button" id="texto-mais" aria-label="Aumentar a letra">A+</button>
+      <button type="button" id="botao-contraste" aria-pressed="false">Contraste</button>
+      <button type="button" id="botao-ouvir" aria-pressed="false">🔊 Ouvir</button>
+      <button type="button" class="botao-menu" id="botao-menu" aria-expanded="false" aria-controls="menu">☰ Menu</button>
+    </div>
+  </div>
+  <p class="so-leitor" id="aviso-acesso" role="status" aria-live="polite"></p>
+</header>
+<nav class="principal" id="menu" aria-label="Menu principal">
+  <ul>
+      <li><a href="index.html">Início</a></li>
+      <li><a href="casa.html">Organize a casa</a></li>
+      <li><a href="negocio.html">Meu negócio</a></li>
+      <li><a href="juros.html">Fuja dos juros</a></li>
+      <li><a href="divida.html">Saia da dívida</a></li>
+      <li><a href="guardar.html" aria-current="page">Guarde dinheiro</a></li>
+      <li><a href="boatos.html">Boato ou verdade?</a></li>
+      <li><a href="conteudos.html">Vídeos e podcasts</a></li>
+      <li><a href="educadores.html">Para educadores</a></li>
+  </ul>
+</nav>
+<main id="conteudo" tabindex="-1">
+
+<h1>Primeiro real guardado</h1>
+<p>"Guardar com quanto? R$ 5 serve?" Serve, sim! O que faz a diferença não é o tamanho do valor, é guardar <strong>sempre</strong>.</p>
+<p class="dica nao-imprimir">Prefere escutar? Aperte <strong>🔊 Ouvir</strong> no topo da página. Para letra maior, aperte <strong>A+</strong>.</p>
+
+<h2>Pra que guardar?</h2>
+<p>A <strong>reserva de emergência</strong> é um dinheiro separado para imprevistos: o gás que acaba antes da hora, o remédio, a moto que quebra, o mês fraco de vendas. Sem reserva, o imprevisto vai para o cartão ou para o empréstimo, e aí vêm os juros.</p>
+<ol class="passos">
+  <li><strong>Guarde primeiro, gaste depois.</strong> Assim que o dinheiro cair, separe a parte da reserva. O que sobra no fim do mês quase nunca sobra.</li>
+  <li><strong>Deixe longe dos olhos.</strong> Uma conta separada ou uma "caixinha" no aplicativo do banco. Prefira uma que renda e que você possa tirar a qualquer hora.</li>
+  <li><strong>Tenha uma meta.</strong> Primeiro, R$ 100. Depois, um mês de contas da casa. Um dia, três meses.</li>
+  <li><strong>Use só para emergência.</strong> Se precisar usar, tudo bem. É para isso que ela existe. Depois, volte a guardar.</li>
+</ol>
+
+<div class="calc">
+  <h2 id="desafio-titulo">Desafio de 30 dias</h2>
+  <p>Escolha quanto guardar por dia. Toda vez que guardar, aperte o dia para marcar.</p>
+  <div class="campo"><label for="desafio-modo">Quanto por dia?</label><span class="ajuda" id="aj-modo">Na escadinha, o dia 1 é R$ 0,50, o dia 2 é R$ 1,00, e assim vai.</span>
+    <select id="desafio-modo" aria-describedby="aj-modo">
+      <option value="1">R$ 1 por dia (junta R$ 30)</option>
+      <option value="2">R$ 2 por dia (junta R$ 60)</option>
+      <option value="5">R$ 5 por dia (junta R$ 150)</option>
+      <option value="escada">Escadinha (junta R$ 232,50)</option>
+    </select></div>
+  <div class="desafio" id="desafio" role="group" aria-labelledby="desafio-titulo"></div>
+  <p id="desafio-placar" role="status" aria-live="polite"></p>
+  <button type="button" class="botao secundario" id="desafio-zerar">Começar de novo</button>
+  <p class="ajuda">Seu progresso fica guardado só neste celular.</p>
+</div>
+
+<div class="atencao"><p><strong>Aposta não é jeito de guardar nem de ganhar dinheiro.</strong> Nas apostas online, quem ganha no fim é sempre a casa de apostas. Veja mais em <a href="boatos.html">Boato ou verdade?</a></p></div>
+
+</main>
+<footer>
+  <div class="dentro">
+    <p><strong>Grana da Gente JP</strong>: educação financeira popular para João Pessoa, PB. Projeto de Thainara Guedes de Almeida, do Alto do Céu.</p>
+    <p>Siga: <a href="https://www.tiktok.com/@financacomthai" rel="noopener">TikTok @financacomthai</a> · <a href="https://www.youtube.com/@Finan%C3%A7ascomThainara" rel="noopener">YouTube Finanças com Thainara</a></p>
+    <ul>
+      <li>Este site é gratuito, não pede cadastro e não vende nenhum produto financeiro.</li>
+      <li>O que você digita nas calculadoras fica só no seu celular.</li>
+      <li>Conteúdo livre sob a licença <a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br" rel="license noopener">Creative Commons BY 4.0</a>: pode copiar e usar, citando a fonte.</li>
+      <li><a href="acessibilidade.html">Acessibilidade deste site</a></li>
+    </ul>
+  </div>
+</footer>
+<!-- Tradutor de Libras do governo federal (VLibras) -->
+<div vw class="enabled">
+  <div vw-access-button class="active"></div>
+  <div vw-plugin-wrapper><div class="vw-plugin-top-wrapper"></div></div>
+</div>
+<script src="https://vlibras.gov.br/app/vlibras-plugin.js" defer></script>
+<script>window.addEventListener('load', function () { if (window.VLibras) new window.VLibras.Widget('https://vlibras.gov.br/app'); });</script>
+</body>
+</html>

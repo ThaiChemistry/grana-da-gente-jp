@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Acessibilidade | Grana da Gente JP</title>
+  <meta name="description" content="Recursos de acessibilidade do site Grana da Gente JP.">
+  <meta name="theme-color" content="#0a5c55">
+  <meta property="og:title" content="Acessibilidade | Grana da Gente JP">
+  <meta property="og:description" content="Recursos de acessibilidade do site Grana da Gente JP.">
+  <meta property="og:locale" content="pt_BR">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23f6c443' stroke='%230a5c55' stroke-width='4'/%3E%3Ctext x='32' y='43' font-size='30' text-anchor='middle' font-family='Arial' font-weight='bold' fill='%230a5c55'%3ER$%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script src="js/site.js"></script>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-linha">
+    <a class="logo" href="index.html"><span aria-hidden="true">R$</span> Grana da Gente JP</a>
+    <div class="ferramentas-acesso" role="group" aria-label="Ajustes de leitura">
+      <button type="button" id="texto-menos" aria-label="Diminuir a letra">A−</button>
+      <button type="button" id="texto-mais" aria-label="Aumentar a letra">A+</button>
+      <button type="button" id="botao-contraste" aria-pressed="false">Contraste</button>
+      <button type="button" id="botao-ouvir" aria-pressed="false">🔊 Ouvir</button>
+      <button type="button" class="botao-menu" id="botao-menu" aria-expanded="false" aria-controls="menu">☰ Menu</button>
+    </div>
+  </div>
+  <p class="so-leitor" id="aviso-acesso" role="status" aria-live="polite"></p>
+</header>
+<nav class="principal" id="menu" aria-label="Menu principal">
+  <ul>
+      <li><a href="index.html">Início</a></li>
+      <li><a href="casa.html">Organize a casa</a></li>
+      <li><a href="negocio.html">Meu negócio</a></li>
+      <li><a href="juros.html">Fuja dos juros</a></li>
+      <li><a href="divida.html">Saia da dívida</a></li>
+      <li><a href="guardar.html">Guarde dinheiro</a></li>
+      <li><a href="boatos.html">Boato ou verdade?</a></li>
+      <li><a href="conteudos.html">Vídeos e podcasts</a></li>
+      <li><a href="educadores.html">Para educadores</a></li>
+  </ul>
+</nav>
+<main id="conteudo" tabindex="-1">
+
+<h1>Acessibilidade</h1>
+<p>Este site foi feito para que todo mundo consiga usar, inclusive pessoas com deficiência, pessoas idosas e quem tem pouca leitura ou pouco plano de dados. Ele segue as diretrizes WCAG 2.1, nível AA, e o modelo de acessibilidade do governo (eMAG).</p>
+<h2>Recursos</h2>
+<ul>
+  <li><strong>A+ e A−:</strong> aumentam e diminuem a letra. O site lembra a sua escolha.</li>
+  <li><strong>Contraste:</strong> deixa o fundo preto e a letra amarela, para quem enxerga pouco.</li>
+  <li><strong>🔊 Ouvir:</strong> lê a página em voz alta, com a voz do seu próprio celular, sem gastar internet.</li>
+  <li><strong>Libras:</strong> o botão azul no canto da tela abre o tradutor VLibras, do governo federal.</li>
+  <li><strong>Teclado:</strong> dá para usar tudo com a tecla Tab. O primeiro link leva direto ao conteúdo.</li>
+  <li><strong>Leitores de tela:</strong> as páginas têm títulos, menus e formulários marcados para leitores como TalkBack, VoiceOver e NVDA.</li>
+  <li><strong>Leve:</strong> sem fotos pesadas nem letras baixadas da internet. Abre rápido em celular simples.</li>
+  <li><strong>Para imprimir:</strong> os modelos de anotação e de orçamento podem ser impressos.</li>
+</ul>
+<h2>Encontrou um problema?</h2>
+<p>Se alguma parte do site estiver difícil de usar, conte pra gente nos comentários do TikTok @financacomthai. Vamos corrigir.</p>
+
+</main>
+<footer>
+  <div class="dentro">
+    <p><strong>Grana da Gente JP</strong>: educação financeira popular para João Pessoa, PB. Projeto de Thainara Guedes de Almeida, do Alto do Céu.</p>
+    <p>Siga: <a href="https://www.tiktok.com/@financacomthai" rel="noopener">TikTok @financacomthai</a> · <a href="https://www.youtube.com/@Finan%C3%A7ascomThainara" rel="noopener">YouTube Finanças com Thainara</a></p>
+    <ul>
+      <li>Este site é gratuito, não pede cadastro e não vende nenhum produto financeiro.</li>
+      <li>O que você digita nas calculadoras fica só no seu celular.</li>
+      <li>Conteúdo livre sob a licença <a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br" rel="license noopener">Creative Commons BY 4.0</a>: pode copiar e usar, citando a fonte.</li>
+      <li><a href="acessibilidade.html">Acessibilidade deste site</a></li>
+    </ul>
+  </div>
+</footer>
+<!-- Tradutor de Libras do governo federal (VLibras) -->
+<div vw class="enabled">
+  <div vw-access-button class="active"></div>
+  <div vw-plugin-wrapper><div class="vw-plugin-top-wrapper"></div></div>
+</div>
+<script src="https://vlibras.gov.br/app/vlibras-plugin.js" defer></script>
+<script>window.addEventListener('load', function () { if (window.VLibras) new window.VLibras.Widget('https://vlibras.gov.br/app'); });</script>
+</body>
+</html>

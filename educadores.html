@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Para educadores | Grana da Gente JP</title>
+  <meta name="description" content="Roteiro para usar os vídeos e o site em turmas da EJA, grupos do CRAS e associações de bairro, com juros simples e compostos.">
+  <meta name="theme-color" content="#0a5c55">
+  <meta property="og:title" content="Para educadores | Grana da Gente JP">
+  <meta property="og:description" content="Roteiro para usar os vídeos e o site em turmas da EJA, grupos do CRAS e associações de bairro, com juros simples e compostos.">
+  <meta property="og:locale" content="pt_BR">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23f6c443' stroke='%230a5c55' stroke-width='4'/%3E%3Ctext x='32' y='43' font-size='30' text-anchor='middle' font-family='Arial' font-weight='bold' fill='%230a5c55'%3ER$%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script src="js/site.js"></script>
+  <script src="js/ferramentas.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-linha">
+    <a class="logo" href="index.html"><span aria-hidden="true">R$</span> Grana da Gente JP</a>
+    <div class="ferramentas-acesso" role="group" aria-label="Ajustes de leitura">
+      <button type="button" id="texto-menos" aria-label="Diminuir a letra">A−</button>
+      <button type="button" id="texto-mais" aria-label="Aumentar a letra">A+</button>
+      <button type="button" id="botao-contraste" aria-pressed="false">Contraste</button>
+      <button type="button" id="botao-ouvir" aria-pressed="false">🔊 Ouvir</button>
+      <button type="button" class="botao-menu" id="botao-menu" aria-expanded="false" aria-controls="menu">☰ Menu</button>
+    </div>
+  </div>
+  <p class="so-leitor" id="aviso-acesso" role="status" aria-live="polite"></p>
+</header>
+<nav class="principal" id="menu" aria-label="Menu principal">
+  <ul>
+      <li><a href="index.html">Início</a></li>
+      <li><a href="casa.html">Organize a casa</a></li>
+      <li><a href="negocio.html">Meu negócio</a></li>
+      <li><a href="juros.html">Fuja dos juros</a></li>
+      <li><a href="divida.html">Saia da dívida</a></li>
+      <li><a href="guardar.html">Guarde dinheiro</a></li>
+      <li><a href="boatos.html">Boato ou verdade?</a></li>
+      <li><a href="conteudos.html">Vídeos e podcasts</a></li>
+      <li><a href="educadores.html" aria-current="page">Para educadores</a></li>
+  </ul>
+</nav>
+<main id="conteudo" tabindex="-1">
+
+<h1>Para educadores</h1>
+<p>Professores da EJA, técnicos do CRAS, agentes de saúde e lideranças comunitárias podem usar todo o material deste site de graça, em sala ou em encontros de grupo.</p>
+
+<h2>Como usar um vídeo em um encontro de 50 minutos</h2>
+<ol class="passos">
+  <li><strong>Conversa (10 min).</strong> Comece com uma pergunta da vida real: "Quem aqui já pagou só o mínimo do cartão?". Deixe as pessoas contarem.</li>
+  <li><strong>Vídeo (5 min).</strong> Passe o vídeo curto do tema. Se não tiver internet, baixe antes ou leia a transcrição em voz alta.</li>
+  <li><strong>Conta junto (20 min).</strong> Use uma calculadora do site no celular ou faça a conta no quadro com os valores do vídeo.</li>
+  <li><strong>Desafio (10 min).</strong> Cada pessoa escolhe uma ação para a semana: anotar gastos, calcular um preço, listar dívidas.</li>
+  <li><strong>Fechamento (5 min).</strong> Combine de conversar sobre o resultado no próximo encontro.</li>
+</ol>
+
+<h2>Temas e conteúdos de matemática financeira</h2>
+<div class="tabela-rolagem"><table>
+<caption>Relação entre os temas do site e os conteúdos da sequência didática</caption>
+<thead><tr><th scope="col">Tema</th><th scope="col">Conteúdo matemático</th><th scope="col">Página</th></tr></thead>
+<tbody>
+<tr><td>Orçamento da casa</td><td>Adição, subtração, porcentagem do gasto sobre a renda</td><td><a href="casa.html">Organize a casa</a></td></tr>
+<tr><td>Preço de venda</td><td>Divisão, custo unitário, porcentagem de margem</td><td><a href="negocio.html">Meu negócio</a></td></tr>
+<tr><td>À vista ou a prazo</td><td>Multiplicação, diferença, taxa de juros embutida</td><td><a href="juros.html">Fuja dos juros</a></td></tr>
+<tr><td>Cartão e dívidas</td><td>Juros compostos, montante</td><td><a href="juros.html#cartao">Cartão</a></td></tr>
+<tr><td>Reserva</td><td>Sequências, progressão aritmética (desafio escadinha)</td><td><a href="guardar.html">Guarde dinheiro</a></td></tr>
+</tbody></table></div>
+
+<form class="calc" id="calc-juros" novalidate>
+  <h2>Juros simples e juros compostos, lado a lado</h2>
+  <p>Mostre para a turma como os juros compostos crescem mais rápido.</p>
+  <div class="campo"><label for="c-capital">Valor inicial (capital)</label><span class="dinheiro"><input type="text" inputmode="decimal" id="c-capital" name="capital" data-rotulo="Valor inicial (capital)" value="100" autocomplete="off"></span></div>
+  <div class="campo"><label for="c-taxa">Taxa de juros ao mês (%)</label><input type="text" inputmode="decimal" id="c-taxa" name="taxa" value="10" autocomplete="off"></div>
+  <div class="campo"><label for="c-meses">Número de meses (até 60)</label><input type="text" inputmode="decimal" id="c-meses" name="meses" value="12" autocomplete="off"></div>
+  <button type="submit" class="botao">Calcular</button> <button type="button" class="botao secundario" data-limpar>Limpar</button>
+<div class="resultado" role="status" aria-live="polite" tabindex="-1"></div>
+</form>
+
+<h2>Licença</h2>
+<p>Todo o conteúdo está sob a licença <a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br" rel="license noopener">Creative Commons BY 4.0</a>. Você pode copiar, imprimir e adaptar, citando "Grana da Gente JP". Quer levar o projeto para sua escola ou seu CRAS? Mande uma mensagem no <a href="https://www.tiktok.com/@financacomthai" rel="noopener">TikTok</a>.</p>
+
+</main>
+<footer>
+  <div class="dentro">
+    <p><strong>Grana da Gente JP</strong>: educação financeira popular para João Pessoa, PB. Projeto de Thainara Guedes de Almeida, do Alto do Céu.</p>
+    <p>Siga: <a href="https://www.tiktok.com/@financacomthai" rel="noopener">TikTok @financacomthai</a> · <a href="https://www.youtube.com/@Finan%C3%A7ascomThainara" rel="noopener">YouTube Finanças com Thainara</a></p>
+    <ul>
+      <li>Este site é gratuito, não pede cadastro e não vende nenhum produto financeiro.</li>
+      <li>O que você digita nas calculadoras fica só no seu celular.</li>
+      <li>Conteúdo livre sob a licença <a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br" rel="license noopener">Creative Commons BY 4.0</a>: pode copiar e usar, citando a fonte.</li>
+      <li><a href="acessibilidade.html">Acessibilidade deste site</a></li>
+    </ul>
+  </div>
+</footer>
+<!-- Tradutor de Libras do governo federal (VLibras) -->
+<div vw class="enabled">
+  <div vw-access-button class="active"></div>
+  <div vw-plugin-wrapper><div class="vw-plugin-top-wrapper"></div></div>
+</div>
+<script src="https://vlibras.gov.br/app/vlibras-plugin.js" defer></script>
+<script>window.addEventListener('load', function () { if (window.VLibras) new window.VLibras.Widget('https://vlibras.gov.br/app'); });</script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Organize a casa | Grana da Gente JP</title>
+  <meta name="description" content="Calculadora de orçamento familiar, anotação de gastos por 7 dias e como planejar quando a renda muda todo mês.">
+  <meta name="theme-color" content="#0a5c55">
+  <meta property="og:title" content="Organize a casa | Grana da Gente JP">
+  <meta property="og:description" content="Calculadora de orçamento familiar, anotação de gastos por 7 dias e como planejar quando a renda muda todo mês.">
+  <meta property="og:locale" content="pt_BR">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23f6c443' stroke='%230a5c55' stroke-width='4'/%3E%3Ctext x='32' y='43' font-size='30' text-anchor='middle' font-family='Arial' font-weight='bold' fill='%230a5c55'%3ER$%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script src="js/site.js"></script>
+  <script src="js/ferramentas.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-linha">
+    <a class="logo" href="index.html"><span aria-hidden="true">R$</span> Grana da Gente JP</a>
+    <div class="ferramentas-acesso" role="group" aria-label="Ajustes de leitura">
+      <button type="button" id="texto-menos" aria-label="Diminuir a letra">A−</button>
+      <button type="button" id="texto-mais" aria-label="Aumentar a letra">A+</button>
+      <button type="button" id="botao-contraste" aria-pressed="false">Contraste</button>
+      <button type="button" id="botao-ouvir" aria-pressed="false">🔊 Ouvir</button>
+      <button type="button" class="botao-menu" id="botao-menu" aria-expanded="false" aria-controls="menu">☰ Menu</button>
+    </div>
+  </div>
+  <p class="so-leitor" id="aviso-acesso" role="status" aria-live="polite"></p>
+</header>
+<nav class="principal" id="menu" aria-label="Menu principal">
+  <ul>
+      <li><a href="index.html">Início</a></li>
+      <li><a href="casa.html" aria-current="page">Organize a casa</a></li>
+      <li><a href="negocio.html">Meu negócio</a></li>
+      <li><a href="juros.html">Fuja dos juros</a></li>
+      <li><a href="divida.html">Saia da dívida</a></li>
+      <li><a href="guardar.html">Guarde dinheiro</a></li>
+      <li><a href="boatos.html">Boato ou verdade?</a></li>
+      <li><a href="conteudos.html">Vídeos e podcasts</a></li>
+      <li><a href="educadores.html">Para educadores</a></li>
+  </ul>
+</nav>
+<main id="conteudo" tabindex="-1">
+
+<h1>Organize o dinheiro da casa</h1>
+<p>Antes de cortar gastos, a gente precisa saber pra onde o dinheiro está indo. São três passos simples.</p>
+<p class="dica nao-imprimir">Prefere escutar? Aperte <strong>🔊 Ouvir</strong> no topo da página. Para letra maior, aperte <strong>A+</strong>.</p>
+
+<h2 id="anotar">Passo 1: anote tudo por 7 dias</h2>
+<p>Kaio recebeu no dia 5 e no dia 10 não tinha mais nada. Ele não gastou com nada grande: foi um lanche aqui, uma recarga ali, um delivery acolá. É o famoso "gasto formiga".</p>
+<ol class="passos">
+  <li>Abra o bloco de notas do celular ou pegue um caderninho.</li>
+  <li>Toda vez que gastar, anote: o que foi e quanto custou. Até o cafezinho.</li>
+  <li>No fim dos 7 dias, some tudo e marque o que era necessário e o que dava para evitar.</li>
+</ol>
+<p><a class="botao" href="modelo-anotacao.html">Abrir o modelo de anotação para imprimir</a></p>
+
+<h2 id="orcamento">Passo 2: faça o orçamento do mês</h2>
+<p>Coloque quanto entra e quanto sai por mês. Pode usar valor aproximado. Deixe em branco o que não tem.</p>
+<form class="calc" id="calc-orcamento" novalidate>
+  <h3>Calculadora do orçamento da casa</h3>
+  <fieldset><legend>O que entra no mês</legend>
+    <div class="campo"><label for="c-salario">Salário</label><span class="dinheiro"><input type="text" inputmode="decimal" id="c-salario" name="salario" data-rotulo="Salário" value="" autocomplete="off"></span></div>
+    <div class="campo"><label for="c-bico">Bico, diária, vendas ou aplicativo</label><span class="dinheiro"><input type="text" inputmode="decimal" id="c-bico" name="bico" data-rotulo="Bico, diária, vendas ou aplicativo" value="" autocomplete="off"></span></div>
+    <div class="campo"><label for="c-beneficio">Bolsa Família ou outro benefício</label><span class="dinheiro"><input type="text" inputmode="decimal" id="c-beneficio" name="beneficio" data-rotulo="Bolsa Família ou outro benefício" value="" autocomplete="off"></span></div>
+    <div class="campo"><label for="c-outras">Outras entradas</label><span class="ajuda" id="aj-outras">Pensão, ajuda de parente, aposentadoria</span><span class="dinheiro"><input type="text" inputmode="decimal" id="c-outras" name="outras" data-rotulo="Outras entradas" value="" autocomplete="off" aria-describedby="aj-outras"></span></div>
+  </fieldset>
+  <fieldset><legend>O que sai no mês</legend>
+    <div class="campo"><label for="c-aluguel">Aluguel ou prestação da casa</label><span class="dinheiro"><input type="text" inputmode="decimal" id="c-aluguel" name="aluguel" data-rotulo="Aluguel ou prestação da casa" value="" autocomplete="off"></span></div>
+<div class="campo"><label for="c-luz">Luz (Energisa)</label><span class="dinheiro"><input type="text" inputmode="decimal" id="c-luz" name="luz" data-rotulo="Luz (Energisa)" value="" autocomplete="off"></span></div>
+<div class="campo"><label for="c-agua">Água (Cagepa)</label><span class="dinheiro"><input type="text" inputmode="decimal" id="c-agua" name="agua" data-rotulo="Água (Cagepa)" value="" autocomplete="off"></span></div>
+<div class="campo"><label for="c-gas">Gás de cozinha</label><span class="dinheiro"><input type="text" inputmode="decimal" id="c-gas" name="gas" data-rotulo="Gás de cozinha" value="" autocomplete="off"></span></div>
+<div class="campo"><label for="c-feira">Feira e mercado</label><span class="dinheiro"><input type="text" inputmode="decimal" id="c-feira" name="feira" data-rotulo="Feira e mercado" value="" autocomplete="off"></span></div>
+<div class="campo"><label for="c-transporte">Ônibus, moto ou combustível</label><span class="dinheiro"><input type="text" inputmode="decimal" id="c-transporte" name="transporte" data-rotulo="Ônibus, moto ou combustível" value="" autocomplete="off"></span></div>
+<div class="campo"><label for="c-celular">Celular e internet</label><span class="dinheiro"><input type="text" inputmode="decimal" id="c-celular" name="celular" data-rotulo="Celular e internet" value="" autocomplete="off"></span></div>
+<div class="campo"><label for="c-saude">Remédio e saúde</label><span class="dinheiro"><input type="text" inputmode="decimal" id="c-saude" name="saude" data-rotulo="Remédio e saúde" value="" autocomplete="off"></span></div>
+<div class="campo"><label for="c-escola">Escola e material</label><span class="dinheiro"><input type="text" inputmode="decimal" id="c-escola" name="escola" data-rotulo="Escola e material" value="" autocomplete="off"></span></div>
+<div class="campo"><label for="c-dividas">Parcelas e dívidas</label><span class="dinheiro"><input type="text" inputmode="decimal" id="c-dividas" name="dividas" data-rotulo="Parcelas e dívidas" value="" autocomplete="off"></span></div>
+<div class="campo"><label for="c-outros">Outros gastos</label><span class="dinheiro"><input type="text" inputmode="decimal" id="c-outros" name="outros" data-rotulo="Outros gastos" value="" autocomplete="off"></span></div>
+  </fieldset>
+  <button type="submit" class="botao">Calcular</button> <button type="button" class="botao secundario" data-limpar>Limpar</button>
+<div class="resultado" role="status" aria-live="polite" tabindex="-1"></div>
+  <p class="ajuda nao-imprimir">Os números ficam guardados só neste celular, para você não precisar digitar de novo.</p>
+</form>
+<p class="nao-imprimir"><button type="button" class="botao secundario" data-imprimir>Imprimir esta página</button> <a class="botao secundario" href="modelo-orcamento.html">Modelo de orçamento em papel</a></p>
+
+<h2 id="renda-variavel">Passo 3: quando a renda muda todo mês</h2>
+<p>Quem vive de bico, venda ou aplicativo tem mês bom e mês ruim. O segredo é fazer as contas fixas caberem no <strong>mês mais fraco</strong>. Quando vier um mês melhor, guarde a diferença para cobrir o próximo mês fraco.</p>
+<form class="calc" id="calc-renda" novalidate>
+  <h3>Calculadora da renda que muda</h3>
+  <p>Coloque quanto você ganhou nos últimos meses (pelo menos 2).</p>
+  <div class="campo"><label for="c-m1">Mês 1</label><span class="dinheiro"><input type="text" inputmode="decimal" id="c-m1" name="m1" data-rotulo="Mês 1" value="" autocomplete="off"></span></div><div class="campo"><label for="c-m2">Mês 2</label><span class="dinheiro"><input type="text" inputmode="decimal" id="c-m2" name="m2" data-rotulo="Mês 2" value="" autocomplete="off"></span></div><div class="campo"><label for="c-m3">Mês 3</label><span class="dinheiro"><input type="text" inputmode="decimal" id="c-m3" name="m3" data-rotulo="Mês 3" value="" autocomplete="off"></span></div>
+  <div class="campo"><label for="c-m4">Mês 4</label><span class="dinheiro"><input type="text" inputmode="decimal" id="c-m4" name="m4" data-rotulo="Mês 4" value="" autocomplete="off"></span></div><div class="campo"><label for="c-m5">Mês 5</label><span class="dinheiro"><input type="text" inputmode="decimal" id="c-m5" name="m5" data-rotulo="Mês 5" value="" autocomplete="off"></span></div><div class="campo"><label for="c-m6">Mês 6</label><span class="dinheiro"><input type="text" inputmode="decimal" id="c-m6" name="m6" data-rotulo="Mês 6" value="" autocomplete="off"></span></div>
+  <button type="submit" class="botao">Calcular</button> <button type="button" class="botao secundario" data-limpar>Limpar</button>
+<div class="resultado" role="status" aria-live="polite" tabindex="-1"></div>
+</form>
+
+<h2>Necessidade ou desejo?</h2>
+<p>Necessidade é o que a família não pode ficar sem: comida, água, luz, moradia, remédio, transporte para trabalhar. Desejo é o que é bom ter, mas pode esperar. Não tem problema ter desejos. O importante é pagar primeiro as necessidades.</p>
+<div class="dica"><p><strong>Dica:</strong> faça uma reunião de 15 minutos com a família sobre as contas da casa. Quando todo mundo sabe quanto entra e quanto sai, fica mais fácil todo mundo ajudar.</p></div>
+
+</main>
+<footer>
+  <div class="dentro">
+    <p><strong>Grana da Gente JP</strong>: educação financeira popular para João Pessoa, PB. Projeto de Thainara Guedes de Almeida, do Alto do Céu.</p>
+    <p>Siga: <a href="https://www.tiktok.com/@financacomthai" rel="noopener">TikTok @financacomthai</a> · <a href="https://www.youtube.com/@Finan%C3%A7ascomThainara" rel="noopener">YouTube Finanças com Thainara</a></p>
+    <ul>
+      <li>Este site é gratuito, não pede cadastro e não vende nenhum produto financeiro.</li>
+      <li>O que você digita nas calculadoras fica só no seu celular.</li>
+      <li>Conteúdo livre sob a licença <a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br" rel="license noopener">Creative Commons BY 4.0</a>: pode copiar e usar, citando a fonte.</li>
+      <li><a href="acessibilidade.html">Acessibilidade deste site</a></li>
+    </ul>
+  </div>
+</footer>
+<!-- Tradutor de Libras do governo federal (VLibras) -->
+<div vw class="enabled">
+  <div vw-access-button class="active"></div>
+  <div vw-plugin-wrapper><div class="vw-plugin-top-wrapper"></div></div>
+</div>
+<script src="https://vlibras.gov.br/app/vlibras-plugin.js" defer></script>
+<script>window.addEventListener('load', function () { if (window.VLibras) new window.VLibras.Widget('https://vlibras.gov.br/app'); });</script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meu negócio | Grana da Gente JP</title>
+  <meta name="description" content="Separe o dinheiro do negócio e da casa, calcule o preço de venda do seu produto e entenda o que é MEI.">
+  <meta name="theme-color" content="#0a5c55">
+  <meta property="og:title" content="Meu negócio | Grana da Gente JP">
+  <meta property="og:description" content="Separe o dinheiro do negócio e da casa, calcule o preço de venda do seu produto e entenda o que é MEI.">
+  <meta property="og:locale" content="pt_BR">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23f6c443' stroke='%230a5c55' stroke-width='4'/%3E%3Ctext x='32' y='43' font-size='30' text-anchor='middle' font-family='Arial' font-weight='bold' fill='%230a5c55'%3ER$%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script src="js/site.js"></script>
+  <script src="js/ferramentas.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-linha">
+    <a class="logo" href="index.html"><span aria-hidden="true">R$</span> Grana da Gente JP</a>
+    <div class="ferramentas-acesso" role="group" aria-label="Ajustes de leitura">
+      <button type="button" id="texto-menos" aria-label="Diminuir a letra">A−</button>
+      <button type="button" id="texto-mais" aria-label="Aumentar a letra">A+</button>
+      <button type="button" id="botao-contraste" aria-pressed="false">Contraste</button>
+      <button type="button" id="botao-ouvir" aria-pressed="false">🔊 Ouvir</button>
+      <button type="button" class="botao-menu" id="botao-menu" aria-expanded="false" aria-controls="menu">☰ Menu</button>
+    </div>
+  </div>
+  <p class="so-leitor" id="aviso-acesso" role="status" aria-live="polite"></p>
+</header>
+<nav class="principal" id="menu" aria-label="Menu principal">
+  <ul>
+      <li><a href="index.html">Início</a></li>
+      <li><a href="casa.html">Organize a casa</a></li>
+      <li><a href="negocio.html" aria-current="page">Meu negócio</a></li>
+      <li><a href="juros.html">Fuja dos juros</a></li>
+      <li><a href="divida.html">Saia da dívida</a></li>
+      <li><a href="guardar.html">Guarde dinheiro</a></li>
+      <li><a href="boatos.html">Boato ou verdade?</a></li>
+      <li><a href="conteudos.html">Vídeos e podcasts</a></li>
+      <li><a href="educadores.html">Para educadores</a></li>
+  </ul>
+</nav>
+<main id="conteudo" tabindex="-1">
+
+<h1>Meu negócio: do bico ao negócio</h1>
+<p>Bolo, cuscuz, unha, trança, salgado, conserto, artesanato: muita gente em João Pessoa tira o sustento de um pequeno negócio. Esta página ajuda você a saber se ele está dando dinheiro de verdade.</p>
+<p class="dica nao-imprimir">Prefere escutar? Aperte <strong>🔊 Ouvir</strong> no topo da página. Para letra maior, aperte <strong>A+</strong>.</p>
+
+<h2 id="separar">Dinheiro do bolo não é dinheiro da casa</h2>
+<p>Dona Socorro vendeu bem a semana toda. Na sexta, pagou a conta de luz com o dinheiro do caixa. Na segunda, não tinha dinheiro para comprar o fubá. Isso acontece quando o dinheiro do negócio e o da família ficam misturados.</p>
+<ol class="passos">
+  <li><strong>Separe o lugar do dinheiro.</strong> Uma conta digital gratuita só para o negócio, ou pelo menos um envelope ou pote separado.</li>
+  <li><strong>Pague um salário a você mesma.</strong> Escolha um valor fixo por semana ou por mês para levar para casa. Isso se chama pró-labore. O resto fica no negócio.</li>
+  <li><strong>Anote o que vende e o que compra.</strong> Num caderno ou no celular, todo dia.</li>
+  <li><strong>Guarde para repor.</strong> Uma parte do que entra é para comprar ingrediente e material de novo. Esse dinheiro não é lucro.</li>
+</ol>
+
+<h2 id="preco">Quanto cobrar?</h2>
+<p>"Tô vendendo muito e nunca sobra." Quando isso acontece, quase sempre o preço está baixo. O preço precisa pagar o material, o gás, a embalagem e também o <strong>seu tempo de trabalho</strong>.</p>
+<form class="calc" id="calc-preco" novalidate>
+  <h3>Calculadora de preço de venda</h3>
+  <p>Pense em uma receita ou uma leva de produção.</p>
+  <div class="campo"><label for="c-ingredientes">Quanto gasta de ingredientes ou material</label><span class="ajuda" id="aj-ingredientes">Exemplo: fubá, ovos, leite, coco, açúcar</span><span class="dinheiro"><input type="text" inputmode="decimal" id="c-ingredientes" name="ingredientes" data-rotulo="Quanto gasta de ingredientes ou material" value="" autocomplete="off" aria-describedby="aj-ingredientes"></span></div>
+  <div class="campo"><label for="c-gas">Gás e energia gastos nessa receita</label><span class="ajuda" id="aj-gas">Se um botijão dá para 10 receitas, divida o preço do botijão por 10</span><span class="dinheiro"><input type="text" inputmode="decimal" id="c-gas" name="gas" data-rotulo="Gás e energia gastos nessa receita" value="" autocomplete="off" aria-describedby="aj-gas"></span></div>
+  <div class="campo"><label for="c-embalagem">Embalagens, sacolas, etiquetas</label><span class="dinheiro"><input type="text" inputmode="decimal" id="c-embalagem" name="embalagem" data-rotulo="Embalagens, sacolas, etiquetas" value="" autocomplete="off"></span></div>
+  <div class="campo"><label for="c-outros">Outros custos</label><span class="ajuda" id="aj-outros">Entrega, transporte, taxa da maquininha</span><span class="dinheiro"><input type="text" inputmode="decimal" id="c-outros" name="outros" data-rotulo="Outros custos" value="" autocomplete="off" aria-describedby="aj-outros"></span></div>
+  <div class="campo"><label for="c-unidades">Quantas unidades a receita rende</label><span class="ajuda" id="aj-unidades">Exemplo: 12 fatias ou 20 cuscuzes</span><input type="text" inputmode="decimal" id="c-unidades" name="unidades" value="" autocomplete="off" aria-describedby="aj-unidades"></div>
+  <div class="campo"><label for="c-horas">Quantas horas você trabalha nessa receita</label><span class="ajuda" id="aj-horas">Conte o preparo, a venda e a limpeza</span><input type="text" inputmode="decimal" id="c-horas" name="horas" value="" autocomplete="off" aria-describedby="aj-horas"></div>
+  <div class="campo"><label for="c-valorhora">Quanto quer ganhar por hora de trabalho</label><span class="ajuda" id="aj-valorhora">Um salário mínimo de R$ 1.621 por mês dá cerca de R$ 7,37 por hora</span><span class="dinheiro"><input type="text" inputmode="decimal" id="c-valorhora" name="valorhora" data-rotulo="Quanto quer ganhar por hora de trabalho" value="7,37" autocomplete="off" aria-describedby="aj-valorhora"></span></div>
+  <div class="campo"><label for="c-margem">Margem para perdas e reserva (%)</label><span class="ajuda" id="aj-margem">Para cobrir o que estraga ou não vende. Sugestão: 10</span><input type="text" inputmode="decimal" id="c-margem" name="margem" value="10" autocomplete="off" aria-describedby="aj-margem"></div>
+  <button type="submit" class="botao">Calcular</button> <button type="button" class="botao secundario" data-limpar>Limpar</button>
+<div class="resultado" role="status" aria-live="polite" tabindex="-1"></div>
+</form>
+
+<h2 id="lucro">Faturamento não é lucro</h2>
+<p><strong>Faturamento</strong> é tudo o que você vendeu. <strong>Lucro</strong> é o que sobra depois de pagar todos os custos, inclusive o seu salário. Veja como ficou o seu mês:</p>
+<form class="calc" id="calc-lucro" novalidate>
+  <h3>Calculadora do lucro do mês</h3>
+  <div class="campo"><label for="c-vendas">Quanto vendeu no mês</label><span class="dinheiro"><input type="text" inputmode="decimal" id="c-vendas" name="vendas" data-rotulo="Quanto vendeu no mês" value="" autocomplete="off"></span></div>
+  <div class="campo"><label for="c-compras">Quanto gastou com material e ingredientes</label><span class="dinheiro"><input type="text" inputmode="decimal" id="c-compras" name="compras" data-rotulo="Quanto gastou com material e ingredientes" value="" autocomplete="off"></span></div>
+  <div class="campo"><label for="c-fixos">Outros gastos do negócio</label><span class="ajuda" id="aj-fixos">Gás, transporte, internet, maquininha, MEI</span><span class="dinheiro"><input type="text" inputmode="decimal" id="c-fixos" name="fixos" data-rotulo="Outros gastos do negócio" value="" autocomplete="off" aria-describedby="aj-fixos"></span></div>
+  <div class="campo"><label for="c-prolabore">Quanto você tirou para você e para a casa</label><span class="dinheiro"><input type="text" inputmode="decimal" id="c-prolabore" name="prolabore" data-rotulo="Quanto você tirou para você e para a casa" value="" autocomplete="off"></span></div>
+  <button type="submit" class="botao">Calcular</button> <button type="button" class="botao secundario" data-limpar>Limpar</button>
+<div class="resultado" role="status" aria-live="polite" tabindex="-1"></div>
+</form>
+
+<h2 id="mei">O que é MEI?</h2>
+<p>MEI quer dizer Microempreendedor Individual. É um jeito simples e barato de formalizar o seu negócio, com CNPJ.</p>
+<ul>
+  <li><strong>Vantagens:</strong> você contribui para o INSS e passa a ter direito a aposentadoria, auxílio-doença e salário-maternidade. Pode emitir nota fiscal e vender para empresas.</li>
+  <li><strong>Quanto custa:</strong> uma taxa mensal (o DAS). Em 2026, fica entre R$ 82,05 e R$ 87,05, conforme a atividade.</li>
+  <li><strong>Limite:</strong> faturar até R$ 81 mil por ano (cerca de R$ 6.750 por mês) e ter no máximo 1 funcionário.</li>
+  <li><strong>Onde fazer:</strong> é grátis, pelo site oficial <a href="https://www.gov.br/mei" rel="noopener">gov.br/mei</a>. Desconfie de quem cobra para abrir MEI.</li>
+</ul>
+<div class="atencao"><p><strong>Atenção:</strong> quem recebe Bolsa Família pode ser MEI, mas a renda da família continua sendo avaliada. Antes de abrir, tire suas dúvidas no CRAS do seu bairro.</p></div>
+<p>O <a href="https://sebrae.com.br/sites/PortalSebrae/ufs/pb" rel="noopener">Sebrae Paraíba</a> oferece cursos e orientação gratuitos para quem quer abrir ou melhorar o negócio.</p>
+<p class="ajuda">Valores do MEI conferidos em dezembro de 2026. Eles mudam todo ano.</p>
+
+</main>
+<footer>
+  <div class="dentro">
+    <p><strong>Grana da Gente JP</strong>: educação financeira popular para João Pessoa, PB. Projeto de Thainara Guedes de Almeida, do Alto do Céu.</p>
+    <p>Siga: <a href="https://www.tiktok.com/@financacomthai" rel="noopener">TikTok @financacomthai</a> · <a href="https://www.youtube.com/@Finan%C3%A7ascomThainara" rel="noopener">YouTube Finanças com Thainara</a></p>
+    <ul>
+      <li>Este site é gratuito, não pede cadastro e não vende nenhum produto financeiro.</li>
+      <li>O que você digita nas calculadoras fica só no seu celular.</li>
+      <li>Conteúdo livre sob a licença <a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br" rel="license noopener">Creative Commons BY 4.0</a>: pode copiar e usar, citando a fonte.</li>
+      <li><a href="acessibilidade.html">Acessibilidade deste site</a></li>
+    </ul>
+  </div>
+</footer>
+<!-- Tradutor de Libras do governo federal (VLibras) -->
+<div vw class="enabled">
+  <div vw-access-button class="active"></div>
+  <div vw-plugin-wrapper><div class="vw-plugin-top-wrapper"></div></div>
+</div>
+<script src="https://vlibras.gov.br/app/vlibras-plugin.js" defer></script>
+<script>window.addEventListener('load', function () { if (window.VLibras) new window.VLibras.Widget('https://vlibras.gov.br/app'); });</script>
+</body>
+</html>
